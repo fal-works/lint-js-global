@@ -17,7 +17,9 @@ Options:
   -v, --version   Show version.
 
 Without paths, the whole project is processed.
-node_modules is always skipped; each tool's standard ignore files (like .gitignore) are respected.`;
+node_modules and the project's .claude/worktrees are always skipped.
+Each tool's standard ignore files (like .gitignore) are respected.
+Other nested repositories or worktrees are not skipped automatically; add them to .gitignore.`;
 
 /**
  * Parsed and validated CLI arguments.

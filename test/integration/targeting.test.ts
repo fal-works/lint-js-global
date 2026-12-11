@@ -119,6 +119,27 @@ test("node_modules is ignored", async (t) => {
   assert.equal(readFileSync(brokenFile, "utf8"), brokenContent);
 });
 
+test(".claude/worktrees at the project root is ignored", async (t) => {
+  const dir = copyFixture("with-node-modules");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+
+  const worktreeDir = join(dir, ".claude", "worktrees", "agent", "src");
+  mkdirSync(worktreeDir, { recursive: true });
+  const worktreeFile = join(worktreeDir, "index.ts");
+  writeFileSync(worktreeFile, DIRTY_SOURCE);
+
+  const { events, exitCode } = await runRecording(dir, {
+    mode: "full",
+    check: false,
+    outputMode: "stylish",
+    targets: DEFAULT_TARGETS,
+  });
+
+  assert.equal(exitCode, 0);
+  assert.equal(readFileSync(worktreeFile, "utf8"), DIRTY_SOURCE);
+  assert.doesNotMatch(streamText(events, "out"), /worktrees/);
+});
+
 test("missing package.json: LintJsError routes through the boundary as exit 2", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
