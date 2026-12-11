@@ -14,7 +14,7 @@ Up to v0.2.0, the rules had no written criteria.
 
 ## Considered Options
 
-- Enable whole categories (`pedantic`, `style`) and turn off the noisy rules.
+- Also enable the `pedantic` and `style` categories and turn off the noisy rules.
 - Keep `correctness` and `suspicious` as the base and add other rules one by one.
 
 ## Decision Outcome
@@ -39,7 +39,7 @@ For example, the restriction rules `no-null` and `no-default-export` stay out.
 
 For test files (`**/*.test.*`), the configuration turns off only the type-safety rules that mocks and untyped access violate.
 
-A category-based configuration, `pedantic` with 26 rules turned off, takes 115 lines.
+Enabling `pedantic` with 26 rules turned off takes 115 lines.
 The chosen configuration takes 97 lines.
 Enabling `pedantic` also pulls in each new `pedantic` rule without review on a caret-range update (see ADR 0001).
 
