@@ -38,7 +38,7 @@
   },
   "overrides": [
     {
-      "files": ["**/*.test.js", "**/*.test.ts"],
+      "files": ["**/*.test.*"],
       "rules": {
         "@typescript-eslint/no-explicit-any": "off",
         "@typescript-eslint/no-non-null-assertion": "off",
