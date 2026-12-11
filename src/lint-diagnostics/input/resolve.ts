@@ -7,9 +7,11 @@ import type { ValidatedFileDiagnostic, ValidatedFindings } from "./schema.ts";
  * Outcome of resolving a full validated payload through {@link resolveAll}.
  *
  * Discriminated by `kind`:
+ *
  * - `ok`: every file diagnostic resolved successfully; project diagnostics passed through.
  * - `contract-failure`: at least one file diagnostic could not be resolved against the source.
- * `reason` is human-readable and follows `failed to resolve span: filename=…, offset=…, length=…`.
+ *   `reason` is human-readable and follows `failed to resolve span: filename=…, offset=…,
+ *   length=…`.
  */
 export type ResolveResult =
   | { kind: "ok"; file: readonly FileFinding[]; project: readonly ProjectFinding[] }

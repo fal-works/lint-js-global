@@ -77,7 +77,7 @@ export async function runLintPhase(
   const oxlintBin = resolvePackageBin("oxlint", "oxlint");
 
   // `OXLINT_TSGOLINT_PATH` takes precedence over the `node_modules/.bin` walk from cwd and over
-  // `PATH`, so a project-local `oxlint-tsgolint` cannot replace the bundled backend.
+  // `PATH`, so a project-local `oxlint-tsgolint` or `tsrs` cannot replace the bundled backend.
   const shim = createTsgolintShimDir();
   let result;
   let capturedStdout;

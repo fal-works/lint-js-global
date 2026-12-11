@@ -3,10 +3,18 @@ import { renderStylish } from "./stylish.ts";
 import { renderUnix } from "./unix.ts";
 
 /**
- * Pattern matching the `code` of `typescript(no-unsafe-*)` findings, which trigger the
- * weak-typings hint block.
+ * Codes of the `no-unsafe-*` findings caused by `any` leaking in, which trigger the weak-typings
+ * hint block. Other `no-unsafe-*` rules (e.g. `no-unsafe-enum-assignment`) involve no `any`, so the
+ * hint's remedies do not apply to them.
  */
-const UNSAFE_CODE_PATTERN = /^typescript\(no-unsafe-/;
+const ANY_LEAK_CODES: ReadonlySet<string> = new Set([
+  "typescript(no-unsafe-argument)",
+  "typescript(no-unsafe-assignment)",
+  "typescript(no-unsafe-call)",
+  "typescript(no-unsafe-member-access)",
+  "typescript(no-unsafe-return)",
+  "typescript(no-unsafe-type-assertion)",
+]);
 
 /**
  * Per-finding line layout selector.
@@ -79,5 +87,5 @@ function renderWeakTypingsHint(docPath: string): string[] {
 }
 
 function hasUnsafeFinding(file: readonly FileFinding[]): boolean {
-  return file.some((d) => d.code !== null && UNSAFE_CODE_PATTERN.test(d.code));
+  return file.some((d) => d.code !== null && ANY_LEAK_CODES.has(d.code));
 }

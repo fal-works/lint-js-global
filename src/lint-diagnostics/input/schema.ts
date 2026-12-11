@@ -27,9 +27,10 @@ interface ValidatedLabel {
  * Per-diagnostic shape after schema validation. Only fields downstream consumers use are kept.
  *
  * Discriminated by `kind`:
+ *
  * - `file`: oxlint pinned the diagnostic at one or more source spans.
- * - `project`: oxlint emitted the diagnostic without any span (e.g. tsconfig-level
- * configuration errors). Carries no resolvable location.
+ * - `project`: oxlint emitted the diagnostic without any span (e.g. tsconfig-level configuration
+ *   errors). Carries no resolvable location.
  */
 export type ValidatedDiagnostic = ValidatedFileDiagnostic | ValidatedProjectDiagnostic;
 

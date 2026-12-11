@@ -88,9 +88,25 @@ void test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint 
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
+void test("renderFindings: a no-unsafe-* rule unrelated to `any` does not trip the weak-typings hint", () => {
+  const result = renderFindings(
+    {
+      file: [
+        makeFileFinding({
+          code: "typescript(no-unsafe-enum-assignment)",
+          message: "Unsafe assignment to an enum.",
+        }),
+      ],
+      project: [],
+    },
+    { outputMode: "stylish", check: false, weakTypingsDocPath: HINT_PATH },
+  );
+
+  assert.equal(result.weakTypingsHint, "");
+});
+
 void test("renderFindings: null code never trips the weak-typings hint", () => {
-  // The unsafe-pattern matcher must guard against null code; a parse-error finding has no code
-  // and must not be treated as an unsafe-* match.
+  // A parse-error finding has no code and must not be treated as an unsafe-* match.
   const result = renderFindings(
     {
       file: [makeFileFinding({ code: null, message: "Unexpected token." })],

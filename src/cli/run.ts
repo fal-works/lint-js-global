@@ -10,6 +10,7 @@ import { HELP_TEXT, parseCliArgs } from "./args.ts";
  * to a tagged stderr block + the reserved exit code.
  *
  * Exit codes:
+ *
  * - 0: success (any auto-fixable issues were fixed and nothing remains)
  * - 1: unfixed fmt/lint findings remain and are reported
  * - 2: expected failure raised by lint-js itself
