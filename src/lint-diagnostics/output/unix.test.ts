@@ -42,7 +42,7 @@ test("formatUnixLine: keeps L:C even for a multi-line span (no range form)", () 
   assert.equal(result, "/x.ts:1:1: msg [eslint(no-debugger)]");
 });
 
-test("formatUnixLine: null code renders as the parse-error placeholder", () => {
+test("formatUnixLine: null code renders as the oxlint placeholder", () => {
   const result = formatUnixLine(
     makeFileFinding({
       filename: "/x.ts",
@@ -53,7 +53,7 @@ test("formatUnixLine: null code renders as the parse-error placeholder", () => {
       spanText: ";",
     }),
   );
-  assert.equal(result, "/x.ts:1:11: Unexpected token. [parse-error]");
+  assert.equal(result, "/x.ts:1:11: Unexpected token. [oxlint]");
 });
 
 test("formatProjectUnixLine: emits <heading>: <message> [<code>] without L:C", () => {
@@ -66,9 +66,9 @@ test("formatProjectUnixLine: empty filename uses the (project) placeholder", () 
   assert.equal(result, "(project): msg [typescript(tsconfig-error)]");
 });
 
-test("formatProjectUnixLine: null code renders as the parse-error placeholder", () => {
+test("formatProjectUnixLine: null code renders as the oxlint placeholder", () => {
   const result = formatProjectUnixLine(makeProjectFinding({ code: null, message: "msg" }));
-  assert.equal(result, "tsconfig.json: msg [parse-error]");
+  assert.equal(result, "tsconfig.json: msg [oxlint]");
 });
 
 test("renderUnix: emits one line per diagnostic in sorted order", () => {

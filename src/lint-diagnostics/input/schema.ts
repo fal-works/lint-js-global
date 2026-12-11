@@ -39,7 +39,7 @@ export interface ValidatedFileDiagnostic {
 
   filename: string;
 
-  /** Nullable: oxc parser-error diagnostics omit `code`. */
+  /** Nullable: parser errors and unused disable directives omit `code`. */
   code: string | null;
 
   message: string;

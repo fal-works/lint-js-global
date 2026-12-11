@@ -8,8 +8,8 @@ test("displayCode: passes a non-null code through unchanged", () => {
   assert.equal(displayCode("eslint(no-debugger)"), "eslint(no-debugger)");
 });
 
-test("displayCode: collapses null to the parse-error placeholder", () => {
-  assert.equal(displayCode(null), "parse-error");
+test("displayCode: collapses null to the oxlint placeholder", () => {
+  assert.equal(displayCode(null), "oxlint");
 });
 
 test("compareFileFindings: same file sorts by (line, column, displayed code)", () => {

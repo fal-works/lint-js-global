@@ -10,8 +10,8 @@ export interface FileFinding {
   /**
    * Diagnostic code as emitted by the upstream linter; treated as an opaque string by this tool.
    *
-   * `null` carries the parse-error signal (oxc parser-error diagnostics omit `code`); the
-   * rendering side substitutes a placeholder when displaying.
+   * `null` means oxlint itself emitted the finding (parser errors and unused disable directives
+   * omit `code`); the rendering side substitutes a placeholder when displaying.
    */
   code: string | null;
 
@@ -41,7 +41,10 @@ export interface ProjectFinding {
   /** May be the empty string when no path can be attributed. */
   filename: string;
 
-  /** Same opaque-string treatment as {@link FileFinding.code}; `null` is the parse-error signal. */
+  /**
+   * Same opaque-string treatment as {@link FileFinding.code}; `null` means oxlint itself emitted the
+   * finding.
+   */
   code: string | null;
 
   /** Human-readable message. oxlint's `help`, when present, is already folded in (see ADR 0008). */

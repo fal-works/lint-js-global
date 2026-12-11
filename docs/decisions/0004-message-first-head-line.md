@@ -7,7 +7,7 @@ date: 2026-05-02
 ## Context and Problem Statement
 
 ADR-0002 fixed that each diagnostic carries the source-code slice the rule points at, and ADR-0003 fixed grouping under a per-file heading.
-Within a group, each diagnostic still has four atomic elements to lay out: location (`L:C`), message (prose), rule code (`plugin(rule)` form, with `parse-error` as a placeholder for oxc parser errors), and source slice.
+Within a group, each diagnostic still has four atomic elements to lay out: location (`L:C`), message (prose), rule code (`plugin(rule)` form, with `oxlint` as a placeholder for code-less diagnostics such as parser errors), and source slice.
 Location and rule code are short and bounded; message and slice are both unbounded.
 What shape should one diagnostic take?
 

@@ -184,7 +184,7 @@ test("renderFindings: empty filename in a project finding surfaces the (project)
   );
 });
 
-test("renderFindings: null code renders as parse-error inside [...] in the file block (stylish mode)", () => {
+test("renderFindings: null code renders as oxlint inside [...] in the file block (stylish mode)", () => {
   const result = renderFindings(
     {
       file: [
@@ -204,11 +204,11 @@ test("renderFindings: null code renders as parse-error inside [...] in the file 
     { outputMode: "stylish", check: false, weakTypingsDocPath: HINT_PATH },
   );
 
-  assert.match(result.fileBlock, /\[parse-error\]/);
+  assert.match(result.fileBlock, /\[oxlint\]/);
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-test("renderFindings: null code renders as parse-error in unix mode too", () => {
+test("renderFindings: null code renders as oxlint in unix mode too", () => {
   const result = renderFindings(
     {
       file: [
@@ -228,7 +228,7 @@ test("renderFindings: null code renders as parse-error in unix mode too", () => 
     { outputMode: "unix", check: false, weakTypingsDocPath: HINT_PATH },
   );
 
-  assert.equal(result.fileBlock, "/x.ts:1:11: Unexpected token. [parse-error]\n");
+  assert.equal(result.fileBlock, "/x.ts:1:11: Unexpected token. [oxlint]\n");
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 

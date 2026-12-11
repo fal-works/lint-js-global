@@ -51,7 +51,7 @@ test("formatStylishEntry: passes tsgolint typescript(TS\\d+) code through as-is"
   assert.equal(result, "  1:9 Cannot find name 'node:fs'. [typescript(TS2591)]\n    node:fs");
 });
 
-test("formatStylishEntry: null code renders as the parse-error placeholder", () => {
+test("formatStylishEntry: null code renders as the oxlint placeholder", () => {
   const result = formatStylishEntry(
     makeFileFinding({
       message: "Unexpected token.",
@@ -61,7 +61,7 @@ test("formatStylishEntry: null code renders as the parse-error placeholder", () 
       spanText: ";",
     }),
   );
-  assert.equal(result, "  1:11 Unexpected token. [parse-error]\n    ;");
+  assert.equal(result, "  1:11 Unexpected token. [oxlint]\n    ;");
 });
 
 test("formatProjectStylishEntry: indented one-line shape with no L:C and no slice", () => {
@@ -76,9 +76,9 @@ test("formatProjectStylishEntry: collapses newlines in the message to single spa
   assert.equal(result, "  first second third [typescript(tsconfig-error)]");
 });
 
-test("formatProjectStylishEntry: null code renders as the parse-error placeholder", () => {
+test("formatProjectStylishEntry: null code renders as the oxlint placeholder", () => {
   const result = formatProjectStylishEntry(makeProjectFinding({ code: null, message: "msg" }));
-  assert.equal(result, "  msg [parse-error]");
+  assert.equal(result, "  msg [oxlint]");
 });
 
 test("renderStylish: groups by filename and sorts within each group", () => {

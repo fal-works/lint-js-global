@@ -6,11 +6,11 @@ import type { FileFinding, ProjectFinding } from "../model/finding.ts";
 const PROJECT_PLACEHOLDER_HEADING = "(project)";
 
 /**
- * Synthetic placeholder displayed inside the bracketed code slot when a finding has no `code`
- * (oxc parser errors). Distinguishable from real codes, which always carry the `plugin(rule)`
- * form.
+ * Synthetic placeholder displayed inside the bracketed code slot when a finding has no `code`.
+ * oxlint itself emits such findings, not a rule: parser errors and unused disable directives.
+ * Distinguishable from real codes, which always carry the `plugin(rule)` form.
  */
-const PARSE_ERROR_CODE = "parse-error";
+const NO_RULE_CODE = "oxlint";
 
 /**
  * Render output split into two parallel blocks the caller emits independently.
@@ -25,9 +25,9 @@ export interface RenderedDiagnostics {
   project: string;
 }
 
-/** Display string for the bracketed code slot; `null` collapses to the parse-error placeholder. */
+/** Display string for the bracketed code slot; `null` collapses to the `oxlint` placeholder. */
 export function displayCode(code: string | null): string {
-  return code ?? PARSE_ERROR_CODE;
+  return code ?? NO_RULE_CODE;
 }
 
 /**
