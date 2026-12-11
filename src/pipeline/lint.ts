@@ -17,6 +17,7 @@ const UTF8_BOM = Buffer.from([0xef, 0xbb, 0xbf]);
  *
  * oxlint's byte offsets include the 3-byte BOM, whereas tsgolint's do not, so `--fix` applies
  * type-aware fixes 3 bytes too early and corrupts BOM-prefixed files.
+ * See U1 in docs/upstream-assumptions.md.
  */
 async function stripBoms(
   oxlintBin: string,
@@ -120,6 +121,7 @@ export async function runLintPhase(
 
   // `OXLINT_TSGOLINT_PATH` takes precedence over the `node_modules/.bin` walk from cwd and over
   // `PATH`, so a project-local `oxlint-tsgolint` or `tsrs` cannot replace the bundled backend.
+  // See U2 in docs/upstream-assumptions.md.
   const shim = createTsgolintShimDir();
   let result;
   let capturedStdout;

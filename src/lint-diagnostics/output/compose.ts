@@ -5,7 +5,7 @@ import { renderUnix } from "./unix.ts";
 /**
  * Codes of the `no-unsafe-*` findings caused by `any` leaking in, which trigger the weak-typings
  * hint block. Other `no-unsafe-*` rules (e.g. `no-unsafe-enum-assignment`) involve no `any`, so the
- * hint's remedies do not apply to them.
+ * hint's remedies do not apply to them. See C3 in docs/upstream-assumptions.md.
  */
 const ANY_LEAK_CODES: ReadonlySet<string> = new Set([
   "typescript(no-unsafe-argument)",

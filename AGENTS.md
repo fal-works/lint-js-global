@@ -18,6 +18,7 @@ Targets small JS/TS projects and LLM coding agents that iterate lint+fix autonom
 - `cfg/`: shipped lint/format rule config.
 - `docs/decisions/`: ADRs with design rationale.
 - `docs/guide/`: shipped end-user guide.
+- `docs/upstream-assumptions.md`: upstream behaviors that the code works around or relies on. Follow its steps when updating dependencies.
 - `tmp/`: gitignored scratch dir for agent output (notes, intermediate results). Use this instead of `$TMPDIR` so the user can inspect it.
 
 ## Toolchain

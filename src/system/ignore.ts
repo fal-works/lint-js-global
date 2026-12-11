@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 
 /**
  * Returns ignore patterns that apply regardless of project configuration.
+ * See U3 to U5 in docs/upstream-assumptions.md.
  *
  * - `node_modules` (unanchored, any depth): oxlint does not skip it unless an `.eslintignore` is
  *   present. oxfmt already skips it by default, so the pattern is a no-op there.

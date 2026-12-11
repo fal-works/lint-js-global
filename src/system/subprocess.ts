@@ -65,6 +65,7 @@ interface RunCommandOptions {
  *
  * File-backed stdio (not pipes): workaround for https://github.com/openai/codex/issues/18473,
  * where pipe-backed stdio from nested children can be unreliable in the Codex sandbox.
+ * See U6 in docs/upstream-assumptions.md.
  *
  * Side effect: the child's output is batched until exit instead of streaming.
  * Both streams are captured symmetrically so the caller can flush them in a deterministic order.
