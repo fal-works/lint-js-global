@@ -8,6 +8,13 @@
     "suspicious": "error"
   },
   "rules": {
+    "eqeqeq": [
+      "error",
+      "always",
+      {
+        "null": "ignore"
+      }
+    ],
     "no-await-in-loop": "error",
     "no-duplicate-imports": "error",
     "no-empty": "error",
@@ -20,6 +27,7 @@
     "@typescript-eslint/consistent-type-imports": "error",
     "@typescript-eslint/method-signature-style": "error",
     "@typescript-eslint/no-base-to-string": "error",
+    "@typescript-eslint/no-deprecated": "error",
     "@typescript-eslint/no-empty-object-type": "error",
     "@typescript-eslint/no-explicit-any": "error",
     "@typescript-eslint/no-floating-promises": [
@@ -51,6 +59,13 @@
     "@typescript-eslint/prefer-nullish-coalescing": "error",
     "@typescript-eslint/prefer-optional-chain": "error",
     "@typescript-eslint/require-await": "error",
+    "@typescript-eslint/return-await": ["error", "error-handling-correctness-only"],
+    "@typescript-eslint/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
     "@typescript-eslint/use-unknown-in-catch-callback-variable": "error",
     "@typescript-eslint/consistent-return": "off",
     "unicorn/no-array-reverse": "off",
