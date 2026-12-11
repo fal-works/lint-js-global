@@ -20,6 +20,7 @@ Up to v0.2.0, the rules had no written criteria.
 ## Decision Outcome
 
 Chosen option: **keep `correctness` and `suspicious` as the base and add other rules one by one**.
+`correctness` and `suspicious` flag code that is wrong or most likely wrong, so they are enabled as whole categories, not rule by rule, and their new rules take effect on an oxlint update without review.
 
 Adopt a rule when it meets any of the following criteria:
 
