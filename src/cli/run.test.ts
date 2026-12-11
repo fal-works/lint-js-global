@@ -29,7 +29,7 @@ function createCapturingLogger(): CapturingLogger {
   return { logger, stdout: () => stdout, stderr: () => stderr };
 }
 
-void test("--help / -h: writes usage to stdout and returns 0", async () => {
+test("--help / -h: writes usage to stdout and returns 0", async () => {
   await Promise.all(
     ["--help", "-h"].map(async (flag) => {
       const cap = createCapturingLogger();
@@ -41,7 +41,7 @@ void test("--help / -h: writes usage to stdout and returns 0", async () => {
   );
 });
 
-void test("--version / -v: writes 'lint-js <semver>' to stdout and returns 0", async () => {
+test("--version / -v: writes 'lint-js <semver>' to stdout and returns 0", async () => {
   await Promise.all(
     ["--version", "-v"].map(async (flag) => {
       const cap = createCapturingLogger();
@@ -57,7 +57,7 @@ void test("--version / -v: writes 'lint-js <semver>' to stdout and returns 0", a
   );
 });
 
-void test("argv parse error routes through the boundary as exit 2 + tagged stderr", async () => {
+test("argv parse error routes through the boundary as exit 2 + tagged stderr", async () => {
   // Representative case for the LintJsError boundary in `runCli`. Branch coverage of
   // `parseCliArgs` lives in `args.test.ts`; here we just confirm a parse error
   // surfaces as exit 2 with the diagnostic on stderr (and not stdout).

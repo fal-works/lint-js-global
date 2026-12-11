@@ -8,12 +8,12 @@ import {
 } from "../../../test/lint-diagnostics-helpers.ts";
 import { formatProjectStylishEntry, formatStylishEntry, renderStylish } from "./stylish.ts";
 
-void test("formatStylishEntry: emits the head line and indented slice line", () => {
+test("formatStylishEntry: emits the head line and indented slice line", () => {
   const result = formatStylishEntry(makeFileFinding({ message: "say something" }));
   assert.equal(result, "  1:1 say something [eslint(no-debugger)]\n    debugger");
 });
 
-void test("formatStylishEntry: collapses newlines in the message to single spaces", () => {
+test("formatStylishEntry: collapses newlines in the message to single spaces", () => {
   const result = formatStylishEntry(
     makeFileFinding({ message: "first line\nsecond line\r\nthird line" }),
   );
@@ -23,7 +23,7 @@ void test("formatStylishEntry: collapses newlines in the message to single space
   );
 });
 
-void test("formatStylishEntry: switches to L:C-L:C when the slice gets truncated", () => {
+test("formatStylishEntry: switches to L:C-L:C when the slice gets truncated", () => {
   // Multi-line span: formatCodeSlice keeps only the first line and appends ' ...';
   // the head line discloses the full range so the hidden portion is still visible.
   const result = formatStylishEntry(
@@ -36,7 +36,7 @@ void test("formatStylishEntry: switches to L:C-L:C when the slice gets truncated
   assert.equal(result, "  1:1-3:1 msg [eslint(no-debugger)]\n    function foo() { ...");
 });
 
-void test("formatStylishEntry: passes tsgolint typescript(TS\\d+) code through as-is", () => {
+test("formatStylishEntry: passes tsgolint typescript(TS\\d+) code through as-is", () => {
   // tsgolint emits TypeScript compile errors with `code: typescript(TS<NNNN>)`. The whole `code`
   // is rendered raw inside the brackets (no inner-paren extraction).
   const result = formatStylishEntry(
@@ -51,7 +51,7 @@ void test("formatStylishEntry: passes tsgolint typescript(TS\\d+) code through a
   assert.equal(result, "  1:9 Cannot find name 'node:fs'. [typescript(TS2591)]\n    node:fs");
 });
 
-void test("formatStylishEntry: null code renders as the parse-error placeholder", () => {
+test("formatStylishEntry: null code renders as the parse-error placeholder", () => {
   const result = formatStylishEntry(
     makeFileFinding({
       message: "Unexpected token.",
@@ -64,24 +64,24 @@ void test("formatStylishEntry: null code renders as the parse-error placeholder"
   assert.equal(result, "  1:11 Unexpected token. [parse-error]\n    ;");
 });
 
-void test("formatProjectStylishEntry: indented one-line shape with no L:C and no slice", () => {
+test("formatProjectStylishEntry: indented one-line shape with no L:C and no slice", () => {
   const result = formatProjectStylishEntry(makeProjectFinding({ message: "tsconfig msg" }));
   assert.equal(result, "  tsconfig msg [typescript(tsconfig-error)]");
 });
 
-void test("formatProjectStylishEntry: collapses newlines in the message to single spaces", () => {
+test("formatProjectStylishEntry: collapses newlines in the message to single spaces", () => {
   const result = formatProjectStylishEntry(
     makeProjectFinding({ message: "first\nsecond\r\nthird" }),
   );
   assert.equal(result, "  first second third [typescript(tsconfig-error)]");
 });
 
-void test("formatProjectStylishEntry: null code renders as the parse-error placeholder", () => {
+test("formatProjectStylishEntry: null code renders as the parse-error placeholder", () => {
   const result = formatProjectStylishEntry(makeProjectFinding({ code: null, message: "msg" }));
   assert.equal(result, "  msg [parse-error]");
 });
 
-void test("renderStylish: groups by filename and sorts within each group", () => {
+test("renderStylish: groups by filename and sorts within each group", () => {
   // Feed in non-sorted, multi-file order.
   const a1 = makeFileFinding({ filename: "/a.ts", message: "a" });
   const a2 = makeFileFinding({
@@ -117,7 +117,7 @@ void test("renderStylish: groups by filename and sorts within each group", () =>
   assert.equal(result.project, "");
 });
 
-void test("renderStylish: project and file blocks are returned as parallel strings", () => {
+test("renderStylish: project and file blocks are returned as parallel strings", () => {
   const fileDiag = makeFileFinding({ filename: "/src/foo.ts", message: "msg" });
   const projectDiag = makeProjectFinding({ filename: "tsconfig.json", message: "tsconfig msg" });
 
@@ -127,14 +127,14 @@ void test("renderStylish: project and file blocks are returned as parallel strin
   assert.equal(result.file, "/src/foo.ts\n  1:1 msg [eslint(no-debugger)]\n    debugger\n");
 });
 
-void test("renderStylish: empty filename surfaces under the (project) placeholder heading", () => {
+test("renderStylish: empty filename surfaces under the (project) placeholder heading", () => {
   const result = renderStylish([], [makeProjectFinding({ filename: "", message: "no path" })]);
 
   assert.equal(result.project, "(project)\n  no path [typescript(tsconfig-error)]\n");
   assert.equal(result.file, "");
 });
 
-void test("renderStylish: project entries with the same heading cluster under one section", () => {
+test("renderStylish: project entries with the same heading cluster under one section", () => {
   const a = makeProjectFinding({ filename: "tsconfig.json", message: "a" });
   const b = makeProjectFinding({ filename: "tsconfig.json", message: "b" });
 
@@ -152,7 +152,7 @@ void test("renderStylish: project entries with the same heading cluster under on
   assert.equal(result.file, "");
 });
 
-void test("renderStylish: empty input produces empty blocks", () => {
+test("renderStylish: empty input produces empty blocks", () => {
   const result = renderStylish([], []);
   assert.equal(result.file, "");
   assert.equal(result.project, "");

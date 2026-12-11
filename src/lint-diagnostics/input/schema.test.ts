@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { validateNumberOfFiles, validatePayload } from "./schema.ts";
 
-void test("valid payload with one diagnostic resolves to a file-kind ValidatedDiagnostic", () => {
+test("valid payload with one diagnostic resolves to a file-kind ValidatedDiagnostic", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -27,7 +27,7 @@ void test("valid payload with one diagnostic resolves to a file-kind ValidatedDi
   ]);
 });
 
-void test("empty `labels` array resolves to a project-kind diagnostic", () => {
+test("empty `labels` array resolves to a project-kind diagnostic", () => {
   // oxlint emits this shape for diagnostics it cannot pin to a source span
   // (e.g. `typescript(tsconfig-error)` for a missing `@types/...` package).
   const result = validatePayload({
@@ -53,7 +53,7 @@ void test("empty `labels` array resolves to a project-kind diagnostic", () => {
   ]);
 });
 
-void test("missing `labels` field also resolves to a project-kind diagnostic", () => {
+test("missing `labels` field also resolves to a project-kind diagnostic", () => {
   // Some oxlint versions may omit `labels` entirely instead of emitting `[]`.
   // Both shapes signal the same project-level intent.
   const result = validatePayload({
@@ -70,7 +70,7 @@ void test("missing `labels` field also resolves to a project-kind diagnostic", (
   assert.equal(result.ok ? result.value[0]?.kind : null, "project");
 });
 
-void test("project diagnostic carries oxlint's `help` field through", () => {
+test("project diagnostic carries oxlint's `help` field through", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -91,7 +91,7 @@ void test("project diagnostic carries oxlint's `help` field through", () => {
   );
 });
 
-void test("project diagnostic with missing `help` normalizes to null", () => {
+test("project diagnostic with missing `help` normalizes to null", () => {
   const result = validatePayload({
     diagnostics: [
       { filename: "tsconfig.json", code: "typescript(tsconfig-error)", message: "msg" },
@@ -103,7 +103,7 @@ void test("project diagnostic with missing `help` normalizes to null", () => {
   assert.equal(first?.kind === "project" ? first.help : "x", null);
 });
 
-void test("project diagnostic with empty-string `help` normalizes to null", () => {
+test("project diagnostic with empty-string `help` normalizes to null", () => {
   // Empty `help` must collapse so the renderer never produces a trailing `${msg}: `.
   const result = validatePayload({
     diagnostics: [
@@ -122,7 +122,7 @@ void test("project diagnostic with empty-string `help` normalizes to null", () =
   assert.equal(first?.kind === "project" ? first.help : "x", null);
 });
 
-void test("project diagnostic with non-string `help` (number) is rejected", () => {
+test("project diagnostic with non-string `help` (number) is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -139,7 +139,7 @@ void test("project diagnostic with non-string `help` (number) is rejected", () =
   assert.match(result.ok ? "" : result.reason, /help/);
 });
 
-void test("file diagnostic carrying a `help` field is accepted (field is intentionally discarded)", () => {
+test("file diagnostic carrying a `help` field is accepted (field is intentionally discarded)", () => {
   // File-kind drops `help` (see ADR 0008); upstream emitting it must not break validation.
   const result = validatePayload({
     diagnostics: [
@@ -160,7 +160,7 @@ void test("file diagnostic carrying a `help` field is accepted (field is intenti
   assert.equal(first !== null && "help" in first, false);
 });
 
-void test("non-array `labels` (e.g. a string) is rejected as a contract mismatch", () => {
+test("non-array `labels` (e.g. a string) is rejected as a contract mismatch", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -176,7 +176,7 @@ void test("non-array `labels` (e.g. a string) is rejected as a contract mismatch
   assert.match(result.ok ? "" : result.reason, /labels/);
 });
 
-void test("multi-label entry returns all labels in input order", () => {
+test("multi-label entry returns all labels in input order", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -197,7 +197,7 @@ void test("multi-label entry returns all labels in input order", () => {
   ]);
 });
 
-void test("integrity check is applied per label, reporting the failing index", () => {
+test("integrity check is applied per label, reporting the failing index", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -213,13 +213,13 @@ void test("integrity check is applied per label, reporting the failing index", (
   assert.match(result.ok ? "" : result.reason, /labels\[1\]\.span\.offset/);
 });
 
-void test("empty diagnostics array resolves to []", () => {
+test("empty diagnostics array resolves to []", () => {
   const result = validatePayload({ diagnostics: [] });
   assert.equal(result.ok, true);
   assert.deepEqual(result.ok ? result.value : null, []);
 });
 
-void test("explicit null code is accepted and surfaces as null", () => {
+test("explicit null code is accepted and surfaces as null", () => {
   // The contract permits null `code` (oxc parser-error diagnostics omit it).
   const result = validatePayload({
     diagnostics: [
@@ -236,7 +236,7 @@ void test("explicit null code is accepted and surfaces as null", () => {
   assert.equal(result.ok ? result.value[0]?.code : "x", null);
 });
 
-void test("missing code field is treated as null (omitted, not absent contract)", () => {
+test("missing code field is treated as null (omitted, not absent contract)", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -251,25 +251,25 @@ void test("missing code field is treated as null (omitted, not absent contract)"
   assert.equal(result.ok ? result.value[0]?.code : "x", null);
 });
 
-void test("non-object top-level value is rejected (bare null)", () => {
+test("non-object top-level value is rejected (bare null)", () => {
   const result = validatePayload(null);
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /top-level/);
 });
 
-void test("missing diagnostics field is rejected", () => {
+test("missing diagnostics field is rejected", () => {
   const result = validatePayload({ fatal: "internal error", number_of_files: 0 });
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /diagnostics/);
 });
 
-void test("non-array diagnostics field is rejected", () => {
+test("non-array diagnostics field is rejected", () => {
   const result = validatePayload({ diagnostics: "oops not an array" });
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /diagnostics/);
 });
 
-void test("entry missing filename is rejected with index", () => {
+test("entry missing filename is rejected with index", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -285,7 +285,7 @@ void test("entry missing filename is rejected with index", () => {
   assert.match(result.ok ? "" : result.reason, /filename/);
 });
 
-void test("entry missing message is rejected", () => {
+test("entry missing message is rejected", () => {
   // `message` is contractually required: oxlint always emits it. Tightening this ensures
   // any upstream drift that drops the field surfaces as a contract failure.
   const result = validatePayload({
@@ -302,7 +302,7 @@ void test("entry missing message is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /message.*missing|missing.*message/);
 });
 
-void test("entry with non-string code (object) is rejected", () => {
+test("entry with non-string code (object) is rejected", () => {
   // Even with a valid `message`, a wrong-typed `code` must not be silently dropped:
   // upstream schema drift (e.g. `code` becoming a structured object) should surface.
   const result = validatePayload({
@@ -320,7 +320,7 @@ void test("entry with non-string code (object) is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /code/);
 });
 
-void test("entry with non-string message (number) is rejected", () => {
+test("entry with non-string message (number) is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -336,7 +336,7 @@ void test("entry with non-string message (number) is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /message/);
 });
 
-void test("entry missing labels[0].span is rejected", () => {
+test("entry missing labels[0].span is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -352,7 +352,7 @@ void test("entry missing labels[0].span is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /span/);
 });
 
-void test("entry with non-numeric span.offset is rejected", () => {
+test("entry with non-numeric span.offset is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -368,7 +368,7 @@ void test("entry with non-numeric span.offset is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /offset/);
 });
 
-void test("entry with negative span.offset is rejected", () => {
+test("entry with negative span.offset is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -384,7 +384,7 @@ void test("entry with negative span.offset is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /offset.*non-negative/);
 });
 
-void test("entry with fractional span.length is rejected", () => {
+test("entry with fractional span.length is rejected", () => {
   const result = validatePayload({
     diagnostics: [
       {
@@ -400,19 +400,19 @@ void test("entry with fractional span.length is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /length.*non-negative/);
 });
 
-void test("validateNumberOfFiles: zero is accepted (no-files signal)", () => {
+test("validateNumberOfFiles: zero is accepted (no-files signal)", () => {
   const result = validateNumberOfFiles({ diagnostics: [], number_of_files: 0 });
   assert.equal(result.ok, true);
   assert.equal(result.ok ? result.value : -1, 0);
 });
 
-void test("validateNumberOfFiles: positive integer is accepted", () => {
+test("validateNumberOfFiles: positive integer is accepted", () => {
   const result = validateNumberOfFiles({ diagnostics: [], number_of_files: 7 });
   assert.equal(result.ok, true);
   assert.equal(result.ok ? result.value : -1, 7);
 });
 
-void test("validateNumberOfFiles: missing field is rejected", () => {
+test("validateNumberOfFiles: missing field is rejected", () => {
   // Required for discriminating no-files from clean; absence is upstream contract drift, not
   // a benign omission.
   const result = validateNumberOfFiles({ diagnostics: [] });
@@ -420,25 +420,25 @@ void test("validateNumberOfFiles: missing field is rejected", () => {
   assert.match(result.ok ? "" : result.reason, /number_of_files/);
 });
 
-void test("validateNumberOfFiles: non-integer (string) is rejected", () => {
+test("validateNumberOfFiles: non-integer (string) is rejected", () => {
   const result = validateNumberOfFiles({ diagnostics: [], number_of_files: "0" });
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /number_of_files/);
 });
 
-void test("validateNumberOfFiles: negative integer is rejected", () => {
+test("validateNumberOfFiles: negative integer is rejected", () => {
   const result = validateNumberOfFiles({ diagnostics: [], number_of_files: -1 });
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /number_of_files/);
 });
 
-void test("validateNumberOfFiles: non-object input is rejected", () => {
+test("validateNumberOfFiles: non-object input is rejected", () => {
   const result = validateNumberOfFiles(null);
   assert.equal(result.ok, false);
   assert.match(result.ok ? "" : result.reason, /top-level/);
 });
 
-void test("first failing entry's index is reported", () => {
+test("first failing entry's index is reported", () => {
   const result = validatePayload({
     diagnostics: [
       {

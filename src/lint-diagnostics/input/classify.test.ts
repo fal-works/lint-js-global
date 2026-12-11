@@ -4,27 +4,27 @@ import test from "node:test";
 import { makeStdout } from "../../../test/lint-diagnostics-helpers.ts";
 import { classifyLintRun } from "./classify.ts";
 
-void test("classifyLintRun: empty diagnostics with number_of_files=0 routes to no-files", () => {
+test("classifyLintRun: empty diagnostics with number_of_files=0 routes to no-files", () => {
   const result = classifyLintRun(
     'No files found to lint. Please check your paths and ignore patterns.\n{ "diagnostics": [], "number_of_files": 0 }\n',
   );
   assert.deepEqual(result, { kind: "no-files" });
 });
 
-void test("classifyLintRun: no-files signal works without the advisory prelude", () => {
+test("classifyLintRun: no-files signal works without the advisory prelude", () => {
   const result = classifyLintRun(JSON.stringify({ diagnostics: [], number_of_files: 0 }));
   assert.deepEqual(result, { kind: "no-files" });
 });
 
-void test("classifyLintRun: empty stdout routes to clean", () => {
+test("classifyLintRun: empty stdout routes to clean", () => {
   assert.deepEqual(classifyLintRun(""), { kind: "clean" });
 });
 
-void test("classifyLintRun: empty diagnostics with number_of_files>=1 routes to clean", () => {
+test("classifyLintRun: empty diagnostics with number_of_files>=1 routes to clean", () => {
   assert.deepEqual(classifyLintRun(makeStdout([])), { kind: "clean" });
 });
 
-void test("classifyLintRun: empty diagnostics with missing number_of_files surfaces as contract-failure", () => {
+test("classifyLintRun: empty diagnostics with missing number_of_files surfaces as contract-failure", () => {
   // Without `number_of_files` we cannot discriminate no-files from clean. Surface the drift
   // instead of guessing a branch.
   const raw = JSON.stringify({ diagnostics: [] });
@@ -36,7 +36,7 @@ void test("classifyLintRun: empty diagnostics with missing number_of_files surfa
   assert.match(result.reason, /number_of_files/);
 });
 
-void test("classifyLintRun: broken JSON surfaces as contract-failure carrying the raw payload", () => {
+test("classifyLintRun: broken JSON surfaces as contract-failure carrying the raw payload", () => {
   const broken = "{not valid json";
   const result = classifyLintRun(broken);
 
@@ -46,7 +46,7 @@ void test("classifyLintRun: broken JSON surfaces as contract-failure carrying th
   assert.match(result.reason, /JSON/);
 });
 
-void test("classifyLintRun: free-form tool-failure text is not parseable as JSON and surfaces as contract-failure", () => {
+test("classifyLintRun: free-form tool-failure text is not parseable as JSON and surfaces as contract-failure", () => {
   // oxlint can emit free-form text on tsgolint resolution failure. The classifier must not
   // pass it through as a fake lint finding.
   const broken = "Failed to find tsconfig.json for src/index.ts.\n";
@@ -58,7 +58,7 @@ void test("classifyLintRun: free-form tool-failure text is not parseable as JSON
   assert.match(result.reason, /JSON/);
 });
 
-void test("classifyLintRun: schema mismatch from validator surfaces as contract-failure with the validator's reason", () => {
+test("classifyLintRun: schema mismatch from validator surfaces as contract-failure with the validator's reason", () => {
   const raw = JSON.stringify({ fatal: "internal error", number_of_files: 0 });
   const result = classifyLintRun(raw);
 
@@ -68,7 +68,7 @@ void test("classifyLintRun: schema mismatch from validator surfaces as contract-
   assert.match(result.reason, /diagnostics/);
 });
 
-void test("classifyLintRun: file-only payload routes to findings with the project array empty", () => {
+test("classifyLintRun: file-only payload routes to findings with the project array empty", () => {
   const stdout = makeStdout([
     {
       message: "msg",
@@ -94,7 +94,7 @@ void test("classifyLintRun: file-only payload routes to findings with the projec
   ]);
 });
 
-void test("classifyLintRun: project-only payload (empty labels) routes to findings with the file array empty", () => {
+test("classifyLintRun: project-only payload (empty labels) routes to findings with the file array empty", () => {
   const stdout = makeStdout([
     {
       message: "Cannot find type definition file for 'node'.",
@@ -120,7 +120,7 @@ void test("classifyLintRun: project-only payload (empty labels) routes to findin
   ]);
 });
 
-void test("classifyLintRun: project-only payload with omitted `labels` field accepted as project", () => {
+test("classifyLintRun: project-only payload with omitted `labels` field accepted as project", () => {
   // Hand-crafted raw stdout because `makeStdout` always carries a `labels` field.
   const raw = JSON.stringify({
     diagnostics: [
@@ -151,7 +151,7 @@ void test("classifyLintRun: project-only payload with omitted `labels` field acc
   ]);
 });
 
-void test("classifyLintRun: mixed payload splits diagnostics across file and project arrays", () => {
+test("classifyLintRun: mixed payload splits diagnostics across file and project arrays", () => {
   const stdout = makeStdout([
     {
       message: "`debugger` statement is not allowed.",

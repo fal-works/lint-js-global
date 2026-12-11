@@ -31,13 +31,13 @@ function makeValidatedProject(
   };
 }
 
-void test("resolveAll: empty payload yields an ok result with both arrays empty", () => {
+test("resolveAll: empty payload yields an ok result with both arrays empty", () => {
   const cache = createSourceCache("/");
   const result = resolveAll({ file: [], project: [] }, cache);
   assert.deepEqual(result, { kind: "ok", file: [], project: [] });
 });
 
-void test("resolveAll: file diagnostic resolved against the source cache flows through to ok.file", (t) => {
+test("resolveAll: file diagnostic resolved against the source cache flows through to ok.file", (t) => {
   const dir = setupFixture(t, { "x.ts": "debugger;\n" });
   const file = join(dir, "x.ts");
   const cache = createSourceCache(dir);
@@ -61,7 +61,7 @@ void test("resolveAll: file diagnostic resolved against the source cache flows t
   ]);
 });
 
-void test("resolveAll: project diagnostics pass through resolveProjectDiagnostic into ok.project", () => {
+test("resolveAll: project diagnostics pass through resolveProjectDiagnostic into ok.project", () => {
   const cache = createSourceCache("/");
   const result = resolveAll(
     {
@@ -89,7 +89,7 @@ void test("resolveAll: project diagnostics pass through resolveProjectDiagnostic
   ]);
 });
 
-void test("resolveAll: span-resolution failure short-circuits as contract-failure with filename/offset/length in the reason", () => {
+test("resolveAll: span-resolution failure short-circuits as contract-failure with filename/offset/length in the reason", () => {
   const cache = createSourceCache("/");
   const filename = "/nonexistent/path/to/file.ts";
 
@@ -114,7 +114,7 @@ void test("resolveAll: span-resolution failure short-circuits as contract-failur
   assert.ok(result.reason.includes("length=3"));
 });
 
-void test("resolveAll: stops at the first failing file diagnostic and never resolves later entries", (t) => {
+test("resolveAll: stops at the first failing file diagnostic and never resolves later entries", (t) => {
   // Second entry is well-formed against an existing fixture file, but resolveAll must short-circuit
   // on the first failure and surface its filename — not the second one — in the reason.
   const dir = setupFixture(t, { "ok.ts": "debugger;\n" });

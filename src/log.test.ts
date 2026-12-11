@@ -20,7 +20,7 @@ function captureConsole(t: TestContext): { stdout: () => string; stderr: () => s
   };
 }
 
-void test("markBlankSeparator alone writes nothing", (t) => {
+test("markBlankSeparator alone writes nothing", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 
@@ -30,7 +30,7 @@ void test("markBlankSeparator alone writes nothing", (t) => {
   assert.equal(captured.stderr(), "");
 });
 
-void test("separator is emitted before the next non-empty write", (t) => {
+test("separator is emitted before the next non-empty write", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 
@@ -42,7 +42,7 @@ void test("separator is emitted before the next non-empty write", (t) => {
   assert.equal(captured.stderr(), "first\n\nsecond\n");
 });
 
-void test("consecutive separators collapse to one blank line", (t) => {
+test("consecutive separators collapse to one blank line", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 
@@ -55,7 +55,7 @@ void test("consecutive separators collapse to one blank line", (t) => {
   assert.equal(captured.stderr(), "first\n\nsecond\n");
 });
 
-void test("empty write does not create or flush a separator", (t) => {
+test("empty write does not create or flush a separator", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 
@@ -69,7 +69,7 @@ void test("empty write does not create or flush a separator", (t) => {
   assert.equal(captured.stderr(), "first\n\nsecond\n");
 });
 
-void test("separator applies before tagged stderr blocks", (t) => {
+test("separator applies before tagged stderr blocks", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 
@@ -81,7 +81,7 @@ void test("separator applies before tagged stderr blocks", (t) => {
   assert.equal(captured.stderr(), "first\n\nlint-js: Failed.\n  detail\n");
 });
 
-void test("separator before the first tagged block is dropped", (t) => {
+test("separator before the first tagged block is dropped", (t) => {
   const captured = captureConsole(t);
   const logger = createConsoleLogger();
 

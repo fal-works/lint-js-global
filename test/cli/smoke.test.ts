@@ -6,7 +6,7 @@ import test from "node:test";
 import { runLintJsCli } from "../cli-helpers.ts";
 import { copyFixture, DIRTY_SOURCE } from "../fixture-helpers.ts";
 
-void test("end-to-end smoke: full pipeline reaches the tools and reports through the configured streams", async (t) => {
+test("end-to-end smoke: full pipeline reaches the tools and reports through the configured streams", async (t) => {
   // Confirms the CLI binary's wiring reaches the runner.
   // The basic fixture is dirty, so a clean run exits 1 with findings.
   const dir = copyFixture("basic");
@@ -24,7 +24,7 @@ void test("end-to-end smoke: full pipeline reaches the tools and reports through
   assert.doesNotMatch(result.stdout, /^lint-js:/m, "tagged status must not leak to stdout");
 });
 
-void test("end-to-end smoke: non-default flags reach run() unchanged", async (t) => {
+test("end-to-end smoke: non-default flags reach run() unchanged", async (t) => {
   // Each parsed CliArgs field has an observable distinct from the default run.
   // If cli.ts drops or hardcodes any of them, one of the asserts below fails.
   const dir = copyFixture("basic");

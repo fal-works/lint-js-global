@@ -4,7 +4,7 @@ import test from "node:test";
 
 import * as paths from "./paths.ts";
 
-void test("package-paths: every exported path resolves to an existing file or directory", () => {
+test("package-paths: every exported path resolves to an existing file or directory", () => {
   const entries = Object.entries(paths);
   assert.ok(entries.length > 0, "paths.ts exports nothing");
 

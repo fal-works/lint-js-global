@@ -18,7 +18,7 @@ function makeValidated(overrides: Partial<ValidatedFileDiagnostic> = {}): Valida
   };
 }
 
-void test("resolveDiagnostic: happy path exposes start/end position and the raw span text", (t) => {
+test("resolveDiagnostic: happy path exposes start/end position and the raw span text", (t) => {
   const dir = setupFixture(t, { "x.ts": "debugger;\n" });
   const file = join(dir, "x.ts");
   const cache = createSourceCache(dir);
@@ -36,7 +36,7 @@ void test("resolveDiagnostic: happy path exposes start/end position and the raw 
   assert.equal(result.spanText, "debugger");
 });
 
-void test("resolveDiagnostic: null code is preserved as null in the IR", (t) => {
+test("resolveDiagnostic: null code is preserved as null in the IR", (t) => {
   const dir = setupFixture(t, { "x.ts": "const x = ;\n" });
   const file = join(dir, "x.ts");
   const cache = createSourceCache(dir);
@@ -55,7 +55,7 @@ void test("resolveDiagnostic: null code is preserved as null in the IR", (t) => 
   assert.equal(result.spanText, ";");
 });
 
-void test("resolveDiagnostic: multi-line span exposes the full raw text and end position", (t) => {
+test("resolveDiagnostic: multi-line span exposes the full raw text and end position", (t) => {
   const dir = setupFixture(t, { "x.ts": "function foo() {\n  return 1;\n}\n" });
   const file = join(dir, "x.ts");
   const cache = createSourceCache(dir);
@@ -76,7 +76,7 @@ void test("resolveDiagnostic: multi-line span exposes the full raw text and end 
   assert.equal(result.spanText, "function foo() {\n  return 1;\n}");
 });
 
-void test("resolveDiagnostic: unreadable source returns null", () => {
+test("resolveDiagnostic: unreadable source returns null", () => {
   const cache = createSourceCache("/");
   const result = resolveDiagnostic(
     makeValidated({
@@ -89,7 +89,7 @@ void test("resolveDiagnostic: unreadable source returns null", () => {
   assert.equal(result, null);
 });
 
-void test("resolveDiagnostic: out-of-bounds span returns null", (t) => {
+test("resolveDiagnostic: out-of-bounds span returns null", (t) => {
   const dir = setupFixture(t, { "x.ts": "debugger;\n" });
   const file = join(dir, "x.ts");
   const cache = createSourceCache(dir);
@@ -105,7 +105,7 @@ void test("resolveDiagnostic: out-of-bounds span returns null", (t) => {
   assert.equal(result, null);
 });
 
-void test("resolveProjectDiagnostic: passes filename, message, and null code through", () => {
+test("resolveProjectDiagnostic: passes filename, message, and null code through", () => {
   const result = resolveProjectDiagnostic({
     kind: "project",
     filename: "tsconfig.json",
@@ -121,7 +121,7 @@ void test("resolveProjectDiagnostic: passes filename, message, and null code thr
   });
 });
 
-void test("resolveProjectDiagnostic: keeps a non-null code as the code", () => {
+test("resolveProjectDiagnostic: keeps a non-null code as the code", () => {
   const result = resolveProjectDiagnostic({
     kind: "project",
     filename: "",
@@ -134,7 +134,7 @@ void test("resolveProjectDiagnostic: keeps a non-null code as the code", () => {
   assert.equal(result.filename, "");
 });
 
-void test("resolveProjectDiagnostic: folds help into message with a `: ` separator", () => {
+test("resolveProjectDiagnostic: folds help into message with a `: ` separator", () => {
   // ADR 0008's worked example.
   const result = resolveProjectDiagnostic({
     kind: "project",

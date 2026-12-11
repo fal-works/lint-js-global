@@ -5,7 +5,7 @@ import test from "node:test";
 import { makeStdout, setupFixture } from "../../../test/lint-diagnostics-helpers.ts";
 import { interpretOxlintOutput } from "./interpret.ts";
 
-void test("interpretOxlintOutput: no-files signal from oxlint surfaces as no-files", () => {
+test("interpretOxlintOutput: no-files signal from oxlint surfaces as no-files", () => {
   const result = interpretOxlintOutput(
     `No files found to lint. Please check your paths and ignore patterns.\n${JSON.stringify({
       diagnostics: [],
@@ -16,12 +16,12 @@ void test("interpretOxlintOutput: no-files signal from oxlint surfaces as no-fil
   assert.deepEqual(result, { kind: "no-files" });
 });
 
-void test("interpretOxlintOutput: empty diagnostics array surfaces as clean", () => {
+test("interpretOxlintOutput: empty diagnostics array surfaces as clean", () => {
   const result = interpretOxlintOutput(makeStdout([]), "/");
   assert.deepEqual(result, { kind: "clean" });
 });
 
-void test("interpretOxlintOutput: classify-stage contract failure carries the raw stdout through", () => {
+test("interpretOxlintOutput: classify-stage contract failure carries the raw stdout through", () => {
   const broken = "{not valid json";
   const result = interpretOxlintOutput(broken, "/");
 
@@ -31,7 +31,7 @@ void test("interpretOxlintOutput: classify-stage contract failure carries the ra
   assert.match(result.reason, /JSON/);
 });
 
-void test("interpretOxlintOutput: resolve-stage span failure surfaces as contract-failure with raw stdout", () => {
+test("interpretOxlintOutput: resolve-stage span failure surfaces as contract-failure with raw stdout", () => {
   // Filename does not exist on disk, so span resolution fails and the run flips to contract-failure.
   const stdout = makeStdout([
     {
@@ -50,7 +50,7 @@ void test("interpretOxlintOutput: resolve-stage span failure surfaces as contrac
   assert.match(result.reason, /^failed to resolve span/);
 });
 
-void test("interpretOxlintOutput: full findings flow yields IR with resolved span fields", (t) => {
+test("interpretOxlintOutput: full findings flow yields IR with resolved span fields", (t) => {
   const dir = setupFixture(t, { "x.ts": "debugger;\n" });
   const file = join(dir, "x.ts");
   const stdout = makeStdout([
@@ -82,7 +82,7 @@ void test("interpretOxlintOutput: full findings flow yields IR with resolved spa
   ]);
 });
 
-void test("interpretOxlintOutput: parse-error diagnostic preserves null code in the IR", (t) => {
+test("interpretOxlintOutput: parse-error diagnostic preserves null code in the IR", (t) => {
   const dir = setupFixture(t, { "x.ts": "const x = ;\n" });
   const file = join(dir, "x.ts");
   const stdout = makeStdout([

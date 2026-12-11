@@ -9,7 +9,7 @@ import {
 } from "../../../test/lint-diagnostics-helpers.ts";
 import { renderFindings } from "./compose.ts";
 
-void test("renderFindings: stylish mode, single file finding, populates fileBlock and summaryLine", () => {
+test("renderFindings: stylish mode, single file finding, populates fileBlock and summaryLine", () => {
   const result = renderFindings(
     { file: [makeFileFinding({ filename: "/x.ts", message: "boom" })], project: [] },
     { outputMode: "stylish", check: false, weakTypingsDocPath: HINT_PATH },
@@ -24,7 +24,7 @@ void test("renderFindings: stylish mode, single file finding, populates fileBloc
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: unix mode emits one flat line per finding in fileBlock", () => {
+test("renderFindings: unix mode emits one flat line per finding in fileBlock", () => {
   const result = renderFindings(
     {
       file: [
@@ -48,7 +48,7 @@ void test("renderFindings: unix mode emits one flat line per finding in fileBloc
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint block (stylish mode)", () => {
+test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint block (stylish mode)", () => {
   const result = renderFindings(
     {
       file: [
@@ -69,7 +69,7 @@ void test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint 
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint under unix mode too", () => {
+test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint under unix mode too", () => {
   // Hint and summary are mode-independent.
   const result = renderFindings(
     {
@@ -88,7 +88,7 @@ void test("renderFindings: a no-unsafe-* finding surfaces the weak-typings hint 
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: a no-unsafe-* rule unrelated to `any` does not trip the weak-typings hint", () => {
+test("renderFindings: a no-unsafe-* rule unrelated to `any` does not trip the weak-typings hint", () => {
   const result = renderFindings(
     {
       file: [
@@ -105,7 +105,7 @@ void test("renderFindings: a no-unsafe-* rule unrelated to `any` does not trip t
   assert.equal(result.weakTypingsHint, "");
 });
 
-void test("renderFindings: null code never trips the weak-typings hint", () => {
+test("renderFindings: null code never trips the weak-typings hint", () => {
   // A parse-error finding has no code and must not be treated as an unsafe-* match.
   const result = renderFindings(
     {
@@ -118,7 +118,7 @@ void test("renderFindings: null code never trips the weak-typings hint", () => {
   assert.equal(result.weakTypingsHint, "");
 });
 
-void test("renderFindings: project-only payload populates projectBlock and leaves fileBlock empty (stylish mode)", () => {
+test("renderFindings: project-only payload populates projectBlock and leaves fileBlock empty (stylish mode)", () => {
   const result = renderFindings(
     {
       file: [],
@@ -142,7 +142,7 @@ void test("renderFindings: project-only payload populates projectBlock and leave
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: project-only payload populates projectBlock under unix mode too", () => {
+test("renderFindings: project-only payload populates projectBlock under unix mode too", () => {
   const result = renderFindings(
     {
       file: [],
@@ -162,7 +162,7 @@ void test("renderFindings: project-only payload populates projectBlock under uni
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: empty filename in a project finding surfaces the (project) placeholder", () => {
+test("renderFindings: empty filename in a project finding surfaces the (project) placeholder", () => {
   const result = renderFindings(
     {
       file: [],
@@ -184,7 +184,7 @@ void test("renderFindings: empty filename in a project finding surfaces the (pro
   );
 });
 
-void test("renderFindings: null code renders as parse-error inside [...] in the file block (stylish mode)", () => {
+test("renderFindings: null code renders as parse-error inside [...] in the file block (stylish mode)", () => {
   const result = renderFindings(
     {
       file: [
@@ -208,7 +208,7 @@ void test("renderFindings: null code renders as parse-error inside [...] in the 
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: null code renders as parse-error in unix mode too", () => {
+test("renderFindings: null code renders as parse-error in unix mode too", () => {
   const result = renderFindings(
     {
       file: [
@@ -232,7 +232,7 @@ void test("renderFindings: null code renders as parse-error in unix mode too", (
   assert.equal(result.summaryLine, "1 unfixed lint issue.");
 });
 
-void test("renderFindings: mixed payload populates both blocks and counts every finding in the summary", () => {
+test("renderFindings: mixed payload populates both blocks and counts every finding in the summary", () => {
   const result = renderFindings(
     {
       file: [makeFileFinding({ filename: "/x.ts", message: "boom" })],
@@ -258,7 +258,7 @@ void test("renderFindings: mixed payload populates both blocks and counts every 
   assert.equal(result.summaryLine, "2 unfixed lint issues.");
 });
 
-void test("renderFindings: --check mode drops the 'unfixed' qualifier in the summaryLine (singular)", () => {
+test("renderFindings: --check mode drops the 'unfixed' qualifier in the summaryLine (singular)", () => {
   const result = renderFindings(
     { file: [makeFileFinding()], project: [] },
     { outputMode: "stylish", check: true, weakTypingsDocPath: HINT_PATH },
@@ -266,7 +266,7 @@ void test("renderFindings: --check mode drops the 'unfixed' qualifier in the sum
   assert.equal(result.summaryLine, "1 lint issue.");
 });
 
-void test("renderFindings: --check mode drops the 'unfixed' qualifier in the summaryLine (plural)", () => {
+test("renderFindings: --check mode drops the 'unfixed' qualifier in the summaryLine (plural)", () => {
   const result = renderFindings(
     {
       file: [makeFileFinding({ filename: "/x.ts" }), makeFileFinding({ filename: "/y.ts" })],

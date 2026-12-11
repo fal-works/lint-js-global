@@ -8,7 +8,7 @@ import { runRecording, streamText } from "../recording-helpers.ts";
 
 const DEFAULT_TARGETS = ["."];
 
-void test("full pipeline: trailing fmt normalizes drift left by oxlint --fix (ADR-0005)", async (t) => {
+test("full pipeline: trailing fmt normalizes drift left by oxlint --fix (ADR-0005)", async (t) => {
   const dir = copyFixture("lint-fix-drift");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -24,7 +24,7 @@ void test("full pipeline: trailing fmt normalizes drift left by oxlint --fix (AD
   assert.ok(after.includes(`import type { ExampleType } from "./types.ts";`));
 });
 
-void test("full pipeline: trailing fmt skipped when lint findings remain so L:C matches final file (ADR-0005)", async (t) => {
+test("full pipeline: trailing fmt skipped when lint findings remain so L:C matches final file (ADR-0005)", async (t) => {
   const dir = copyFixture("lint-fix-position-stability");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -54,7 +54,7 @@ void test("full pipeline: trailing fmt skipped when lint findings remain so L:C 
   );
 });
 
-void test("--lint-only: drift left by oxlint --fix is preserved (no trailing fmt)", async (t) => {
+test("--lint-only: drift left by oxlint --fix is preserved (no trailing fmt)", async (t) => {
   const dir = copyFixture("lint-fix-drift");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 

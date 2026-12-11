@@ -6,7 +6,7 @@ import test from "node:test";
 import { runCommandCapturingOutput } from "../system/subprocess.ts";
 import { createTsgolintShimDir } from "./tsgolint-shim.ts";
 
-void test("createTsgolintShimDir: produces a working tsgolint executable that delegates to the bundled entry", async () => {
+test("createTsgolintShimDir: produces a working tsgolint executable that delegates to the bundled entry", async () => {
   const shim = createTsgolintShimDir();
   try {
     const binName = process.platform === "win32" ? "tsgolint.cmd" : "tsgolint";
@@ -28,7 +28,7 @@ void test("createTsgolintShimDir: produces a working tsgolint executable that de
   }
 });
 
-void test("createTsgolintShimDir: cleanup removes the temp directory", () => {
+test("createTsgolintShimDir: cleanup removes the temp directory", () => {
   const shim = createTsgolintShimDir();
   assert.ok(existsSync(shim.dir));
 

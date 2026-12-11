@@ -8,7 +8,7 @@ import { runRecording, streamText } from "../recording-helpers.ts";
 
 const DEFAULT_TARGETS = ["."];
 
-void test("positional path narrows scope but still honors ignore files", async (t) => {
+test("positional path narrows scope but still honors ignore files", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -32,7 +32,7 @@ void test("positional path narrows scope but still honors ignore files", async (
   assert.doesNotMatch(streamText(events, "out"), /no-debugger/);
 });
 
-void test("fully-ignored single-file target exits cleanly with the no-files summary", async (t) => {
+test("fully-ignored single-file target exits cleanly with the no-files summary", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -56,7 +56,7 @@ void test("fully-ignored single-file target exits cleanly with the no-files summ
   );
 });
 
-void test("--check + fully-ignored target: fmt phase stays silent on success (ADR-0006)", async (t) => {
+test("--check + fully-ignored target: fmt phase stays silent on success (ADR-0006)", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -80,7 +80,7 @@ void test("--check + fully-ignored target: fmt phase stays silent on success (AD
   assert.match(err, /^lint-js: Completed successfully\. No lintable files matched\.$/m);
 });
 
-void test("target dir with no lintable files exits cleanly", async (t) => {
+test("target dir with no lintable files exits cleanly", async (t) => {
   // oxlint ≥1.61's no-files signal also fires when a target simply contains no lintable files,
   // not only when ignore patterns filter every match out.
   const dir = copyFixture("basic");
@@ -98,7 +98,7 @@ void test("target dir with no lintable files exits cleanly", async (t) => {
   assert.equal(streamText(events, "out"), "");
 });
 
-void test("node_modules is ignored", async (t) => {
+test("node_modules is ignored", async (t) => {
   const dir = copyFixture("with-node-modules");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -119,7 +119,7 @@ void test("node_modules is ignored", async (t) => {
   assert.equal(readFileSync(brokenFile, "utf8"), brokenContent);
 });
 
-void test("missing package.json: LintJsError routes through the boundary as exit 2", async (t) => {
+test("missing package.json: LintJsError routes through the boundary as exit 2", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   rmSync(join(dir, "package.json"));
@@ -135,7 +135,7 @@ void test("missing package.json: LintJsError routes through the boundary as exit
   assert.match(streamText(events, "err"), /no package\.json/);
 });
 
-void test("nonexistent target: LintJsError routes through the boundary as exit 2", async (t) => {
+test("nonexistent target: LintJsError routes through the boundary as exit 2", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -150,7 +150,7 @@ void test("nonexistent target: LintJsError routes through the boundary as exit 2
   assert.match(streamText(events, "err"), /target not found/);
 });
 
-void test("project-local tsgolint does not replace the bundled one", async (t) => {
+test("project-local tsgolint does not replace the bundled one", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const bin = join(dir, "node_modules", ".bin");

@@ -26,7 +26,7 @@ function summary(overrides: Partial<BuildSummaryOptions> = {}): string {
   });
 }
 
-void test("halted run returns the dedicated halt summary regardless of other state", () => {
+test("halted run returns the dedicated halt summary regardless of other state", () => {
   assert.equal(
     summary({ halted: true, leadingFmt: FMT_FATAL, lint: null, trailingFmt: null }),
     "Halted. Resolve format errors above and re-run.",
@@ -40,14 +40,14 @@ void test("halted run returns the dedicated halt summary regardless of other sta
   );
 });
 
-void test("non-check --format-only failure returns the fmt-specific failure summary", () => {
+test("non-check --format-only failure returns the fmt-specific failure summary", () => {
   assert.equal(
     summary({ mode: "format-only", leadingFmt: FMT_FATAL, lint: null, trailingFmt: null }),
     "Failed. Format errors remain.",
   );
 });
 
-void test("--check --format-only failure routes through the generic check-failure summary", () => {
+test("--check --format-only failure routes through the generic check-failure summary", () => {
   // The fmt-specific wording fires only on non-check fmt-only runs.
   assert.equal(
     summary({
@@ -61,7 +61,7 @@ void test("--check --format-only failure routes through the generic check-failur
   );
 });
 
-void test("ok run with no-files lint returns the no-lintable-files wording", () => {
+test("ok run with no-files lint returns the no-lintable-files wording", () => {
   assert.equal(
     summary({ lint: LINT_NO_FILES, trailingFmt: null }),
     "Completed successfully. No lintable files matched.",
@@ -72,14 +72,14 @@ void test("ok run with no-files lint returns the no-lintable-files wording", () 
   );
 });
 
-void test("--check ok returns the clean-check summary", () => {
+test("--check ok returns the clean-check summary", () => {
   assert.equal(
     summary({ check: true, trailingFmt: null }),
     "Completed successfully. No issues found.",
   );
 });
 
-void test("--check failure (fmt findings or lint findings) returns the check-failure summary", () => {
+test("--check failure (fmt findings or lint findings) returns the check-failure summary", () => {
   assert.equal(
     summary({ check: true, leadingFmt: FMT_FINDINGS, trailingFmt: null }),
     "Failed. Issues found; fixes required.",
@@ -90,22 +90,22 @@ void test("--check failure (fmt findings or lint findings) returns the check-fai
   );
 });
 
-void test("non-check ok returns the fixed-where-possible summary", () => {
+test("non-check ok returns the fixed-where-possible summary", () => {
   assert.equal(summary(), "Completed successfully. Issues fixed where possible.");
 });
 
-void test("non-check failure returns the unfixed-issues-remain summary", () => {
+test("non-check failure returns the unfixed-issues-remain summary", () => {
   assert.equal(
     summary({ lint: LINT_FINDINGS }),
     "Failed. Issues fixed where possible; unfixed issues remain.",
   );
 });
 
-void test("non-check lint-clean run with a failed format pass returns the lint-clean summary", () => {
+test("non-check lint-clean run with a failed format pass returns the lint-clean summary", () => {
   assert.equal(summary({ trailingFmt: FMT_FATAL }), "Failed. Lint clean; format errors remain.");
 });
 
-void test("skipped phases (null) are treated as ok and don't drag the verdict", () => {
+test("skipped phases (null) are treated as ok and don't drag the verdict", () => {
   assert.equal(
     summary({ mode: "lint-only", leadingFmt: null, lint: LINT_OK, trailingFmt: null }),
     "Completed successfully. Issues fixed where possible.",

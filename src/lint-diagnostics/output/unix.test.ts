@@ -4,7 +4,7 @@ import test from "node:test";
 import { makeFileFinding, makeProjectFinding } from "../../../test/lint-diagnostics-helpers.ts";
 import { formatProjectUnixLine, formatUnixLine, renderUnix } from "./unix.ts";
 
-void test("formatUnixLine: emits filename:line:col plus message and bracketed code", () => {
+test("formatUnixLine: emits filename:line:col plus message and bracketed code", () => {
   const result = formatUnixLine(
     makeFileFinding({
       filename: "/path/to/file.ts",
@@ -20,7 +20,7 @@ void test("formatUnixLine: emits filename:line:col plus message and bracketed co
   );
 });
 
-void test("formatUnixLine: collapses newlines in the message to single spaces", () => {
+test("formatUnixLine: collapses newlines in the message to single spaces", () => {
   const result = formatUnixLine(
     makeFileFinding({
       filename: "/x.ts",
@@ -30,7 +30,7 @@ void test("formatUnixLine: collapses newlines in the message to single spaces", 
   assert.equal(result, "/x.ts:1:1: first second third [eslint(no-debugger)]");
 });
 
-void test("formatUnixLine: keeps L:C even for a multi-line span (no range form)", () => {
+test("formatUnixLine: keeps L:C even for a multi-line span (no range form)", () => {
   // Unix mode never widens to L:C-L:C, regardless of span shape.
   const result = formatUnixLine(
     makeFileFinding({
@@ -42,7 +42,7 @@ void test("formatUnixLine: keeps L:C even for a multi-line span (no range form)"
   assert.equal(result, "/x.ts:1:1: msg [eslint(no-debugger)]");
 });
 
-void test("formatUnixLine: null code renders as the parse-error placeholder", () => {
+test("formatUnixLine: null code renders as the parse-error placeholder", () => {
   const result = formatUnixLine(
     makeFileFinding({
       filename: "/x.ts",
@@ -56,22 +56,22 @@ void test("formatUnixLine: null code renders as the parse-error placeholder", ()
   assert.equal(result, "/x.ts:1:11: Unexpected token. [parse-error]");
 });
 
-void test("formatProjectUnixLine: emits <heading>: <message> [<code>] without L:C", () => {
+test("formatProjectUnixLine: emits <heading>: <message> [<code>] without L:C", () => {
   const result = formatProjectUnixLine(makeProjectFinding({ message: "msg" }));
   assert.equal(result, "tsconfig.json: msg [typescript(tsconfig-error)]");
 });
 
-void test("formatProjectUnixLine: empty filename uses the (project) placeholder", () => {
+test("formatProjectUnixLine: empty filename uses the (project) placeholder", () => {
   const result = formatProjectUnixLine(makeProjectFinding({ filename: "", message: "msg" }));
   assert.equal(result, "(project): msg [typescript(tsconfig-error)]");
 });
 
-void test("formatProjectUnixLine: null code renders as the parse-error placeholder", () => {
+test("formatProjectUnixLine: null code renders as the parse-error placeholder", () => {
   const result = formatProjectUnixLine(makeProjectFinding({ code: null, message: "msg" }));
   assert.equal(result, "tsconfig.json: msg [parse-error]");
 });
 
-void test("renderUnix: emits one line per diagnostic in sorted order", () => {
+test("renderUnix: emits one line per diagnostic in sorted order", () => {
   const a1 = makeFileFinding({ filename: "/a.ts", message: "a" });
   const a2 = makeFileFinding({
     filename: "/a.ts",
@@ -100,7 +100,7 @@ void test("renderUnix: emits one line per diagnostic in sorted order", () => {
   assert.equal(result.project, "");
 });
 
-void test("renderUnix: project block omits the L:C column and is returned separately", () => {
+test("renderUnix: project block omits the L:C column and is returned separately", () => {
   const fileDiag = makeFileFinding({ filename: "/src/foo.ts", message: "msg" });
   const projectDiag = makeProjectFinding({ filename: "tsconfig.json", message: "tsconfig msg" });
 
@@ -110,14 +110,14 @@ void test("renderUnix: project block omits the L:C column and is returned separa
   assert.equal(result.file, "/src/foo.ts:1:1: msg [eslint(no-debugger)]\n");
 });
 
-void test("renderUnix: empty filename in unix mode surfaces as the (project) placeholder", () => {
+test("renderUnix: empty filename in unix mode surfaces as the (project) placeholder", () => {
   const result = renderUnix([], [makeProjectFinding({ filename: "", message: "no path" })]);
 
   assert.equal(result.project, "(project): no path [typescript(tsconfig-error)]\n");
   assert.equal(result.file, "");
 });
 
-void test("renderUnix: empty input produces empty blocks", () => {
+test("renderUnix: empty input produces empty blocks", () => {
   const result = renderUnix([], []);
   assert.equal(result.file, "");
   assert.equal(result.project, "");

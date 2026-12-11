@@ -46,7 +46,7 @@ function matchSnapshot(name: string, events: readonly RecordedEvent[], exitCode:
 
 const DEFAULT_TARGETS = ["."];
 
-void test("snapshot: full pipeline on dirty source (diag + summary)", async (t) => {
+test("snapshot: full pipeline on dirty source (diag + summary)", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const { events, exitCode } = await runRecording(dir, {
@@ -58,7 +58,7 @@ void test("snapshot: full pipeline on dirty source (diag + summary)", async (t) 
   matchSnapshot("basic-default", events, exitCode);
 });
 
-void test("snapshot: --unix mode emits flat diagnostic lines on stdout, summary on stderr", async (t) => {
+test("snapshot: --unix mode emits flat diagnostic lines on stdout, summary on stderr", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const { events, exitCode } = await runRecording(dir, {
@@ -70,7 +70,7 @@ void test("snapshot: --unix mode emits flat diagnostic lines on stdout, summary 
   matchSnapshot("basic-unix", events, exitCode);
 });
 
-void test("snapshot: --check reports both fmt and lint violations without rewriting", async (t) => {
+test("snapshot: --check reports both fmt and lint violations without rewriting", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const target = join(dir, "src", "index.ts");
@@ -85,7 +85,7 @@ void test("snapshot: --check reports both fmt and lint violations without rewrit
   matchSnapshot("basic-check", events, exitCode);
 });
 
-void test("snapshot: --check on a clean project", async (t) => {
+test("snapshot: --check on a clean project", async (t) => {
   const dir = copyFixture("with-node-modules");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const { events, exitCode } = await runRecording(dir, {
@@ -97,7 +97,7 @@ void test("snapshot: --check on a clean project", async (t) => {
   matchSnapshot("clean-check", events, exitCode);
 });
 
-void test("snapshot: unsafe-any rules trigger the weak-typings hint block", async (t) => {
+test("snapshot: unsafe-any rules trigger the weak-typings hint block", async (t) => {
   const dir = copyFixture("unsafe-any");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const { events, exitCode } = await runRecording(dir, {
@@ -109,7 +109,7 @@ void test("snapshot: unsafe-any rules trigger the weak-typings hint block", asyn
   matchSnapshot("unsafe-any-default", events, exitCode);
 });
 
-void test("snapshot: --unix with fully-ignored target keeps stdout empty", async (t) => {
+test("snapshot: --unix with fully-ignored target keeps stdout empty", async (t) => {
   const dir = copyFixture("basic");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const ignored = join(dir, "src", "ignored.ts");
@@ -124,7 +124,7 @@ void test("snapshot: --unix with fully-ignored target keeps stdout empty", async
   matchSnapshot("unix-no-files", events, exitCode);
 });
 
-void test("snapshot: fatal fmt failure halts before lint", async (t) => {
+test("snapshot: fatal fmt failure halts before lint", async (t) => {
   const dir = copyFixture("with-node-modules");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, "broken.ts"), "const x = ;\n");

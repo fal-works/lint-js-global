@@ -114,7 +114,7 @@ async function preparePublishLayout(): Promise<PublishLayout> {
   }
 }
 
-void describe("smoke against the published layout", () => {
+describe("smoke against the published layout", () => {
   let layout: PublishLayout;
 
   // package.json runs this file with `--test-isolation=none` so setup failures here
@@ -126,7 +126,7 @@ void describe("smoke against the published layout", () => {
     layout?.dispose();
   });
 
-  void it("--help: prints usage and exits 0", async () => {
+  it("--help: prints usage and exits 0", async () => {
     const result = await spawnCapturing({
       name: "lint-js --help",
       command: layout.binPath,
@@ -136,7 +136,7 @@ void describe("smoke against the published layout", () => {
     assert.match(result.stdout, /Usage: lint-js/, "expected usage on stdout");
   });
 
-  void it("--check on basic fixture: reaches underlying tools (exit 1 = findings)", async (t) => {
+  it("--check on basic fixture: reaches underlying tools (exit 1 = findings)", async (t) => {
     // `basic` is intentionally dirty, so a successful end-to-end run reports findings and exits 1.
     // Exit 1 therefore proves the full pipeline reached the underlying tools.
     // Exit 2 would mean a `LintJsError` aborted the run before findings were produced.
@@ -156,7 +156,7 @@ void describe("smoke against the published layout", () => {
     );
   });
 
-  void it("shipped-paths: every path exported by package/paths.ts exists", async () => {
+  it("shipped-paths: every path exported by package/paths.ts exists", async () => {
     // Some entries appear as strings in CLI output without being read at startup,
     // so their absence would slip past the CLI-running tests above.
     const url = pathToFileURL(join(layout.packageRoot, "dist", "package", "paths.js")).href;

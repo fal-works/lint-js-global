@@ -24,7 +24,7 @@ function makeScript(t: TestContext, source: string): string {
   return path;
 }
 
-void test("runToolCapturingOutput: signal-driven termination throws LintJsError", async (t) => {
+test("runToolCapturingOutput: signal-driven termination throws LintJsError", async (t) => {
   // Self-kill via SIGTERM. Linux only; project test target is WSL2.
   const bin = makeScript(t, "process.kill(process.pid, 'SIGTERM');\n");
 
@@ -36,7 +36,7 @@ void test("runToolCapturingOutput: signal-driven termination throws LintJsError"
   );
 });
 
-void test("runToolCapturingOutput: non-zero exit propagates via result.status (no throw)", async (t) => {
+test("runToolCapturingOutput: non-zero exit propagates via result.status (no throw)", async (t) => {
   const bin = makeScript(t, "process.exit(7);\n");
 
   const { result } = await runToolCapturingOutput({ name: "exit7", bin, args: [] });
@@ -45,7 +45,7 @@ void test("runToolCapturingOutput: non-zero exit propagates via result.status (n
   assert.equal(result.signal, null);
 });
 
-void test("runToolCapturingOutput: clean exit returns captured streams", async (t) => {
+test("runToolCapturingOutput: clean exit returns captured streams", async (t) => {
   const bin = makeScript(
     t,
     "process.stdout.write('hello-out');\nprocess.stderr.write('hello-err');\n",
@@ -62,7 +62,7 @@ void test("runToolCapturingOutput: clean exit returns captured streams", async (
   assert.equal(capturedStderr, "hello-err");
 });
 
-void test("runCommandCapturingOutput: clean exit returns captured streams", async (t) => {
+test("runCommandCapturingOutput: clean exit returns captured streams", async (t) => {
   const bin = makeScript(t, "process.stdout.write('cmd-out');\nprocess.stderr.write('cmd-err');\n");
 
   const { result, capturedStdout, capturedStderr } = await runCommandCapturingOutput({
@@ -76,7 +76,7 @@ void test("runCommandCapturingOutput: clean exit returns captured streams", asyn
   assert.equal(capturedStderr, "cmd-err");
 });
 
-void test("runCommandCapturingOutput: launch failure throws LintJsError", async () => {
+test("runCommandCapturingOutput: launch failure throws LintJsError", async () => {
   await assert.rejects(
     () =>
       runCommandCapturingOutput({
@@ -88,7 +88,7 @@ void test("runCommandCapturingOutput: launch failure throws LintJsError", async 
   );
 });
 
-void test("runToolCapturingCombined: clean exit returns combined output", async (t) => {
+test("runToolCapturingCombined: clean exit returns combined output", async (t) => {
   const bin = makeScript(
     t,
     "process.stdout.write('combined-out');\nprocess.stderr.write('combined-err');\n",
@@ -100,7 +100,7 @@ void test("runToolCapturingCombined: clean exit returns combined output", async 
   assert.equal(captured, "combined-outcombined-err");
 });
 
-void test("runToolCapturingOutput: child sees NO_COLOR=1 and no FORCE_COLOR/CLICOLOR_FORCE", async (t) => {
+test("runToolCapturingOutput: child sees NO_COLOR=1 and no FORCE_COLOR/CLICOLOR_FORCE", async (t) => {
   const bin = makeScript(
     t,
     `process.stdout.write(JSON.stringify({
