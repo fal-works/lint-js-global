@@ -22,7 +22,7 @@ Targets small JS/TS projects and LLM coding agents that iterate lint+fix autonom
 
 ## Toolchain
 
-Node >= 22.18.0, pnpm, TypeScript >= 7.
+Node >= 24.0.0, pnpm, TypeScript >= 7.
 
 ## Commands
 

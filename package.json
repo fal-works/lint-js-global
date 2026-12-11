@@ -41,10 +41,10 @@
     "oxlint-tsgolint": "^7.0.2009"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^24.19.4",
     "typescript": "^7.0.2"
   },
   "engines": {
-    "node": ">=22.18.0"
+    "node": ">=24.0.0"
   }
 }
