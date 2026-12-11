@@ -1,9 +1,8 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 import { runCommandCapturingOutput } from "../src/system/subprocess.ts";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;
 const binPath = join(here, "..", "src", "bin.ts");
 
 export interface CliRunResult {

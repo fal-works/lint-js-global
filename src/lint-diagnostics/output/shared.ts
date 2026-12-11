@@ -66,5 +66,5 @@ export function projectHeading(filename: string): string {
 
 /** Collapse `\r?\n` newlines to single spaces so a head line stays on one line. */
 export function collapseNewlines(text: string): string {
-  return text.replace(/\r?\n/g, " ");
+  return text.replaceAll(/\r?\n/g, " ");
 }

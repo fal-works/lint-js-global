@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
 
 import { copyFixture, DIRTY_SOURCE, writeIgnoreFiles } from "../fixture-helpers.ts";
 import { type RecordedEvent, renderSnapshot, runRecording } from "../recording-helpers.ts";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;
 const snapshotDir = join(here, "..", "snapshots");
 const packageRoot = resolve(here, "..", "..");
 const UPDATE = process.env.UPDATE_SNAPSHOTS === "1";

@@ -32,7 +32,7 @@ test("runToolCapturingOutput: signal-driven termination throws LintJsError", asy
     () => runToolCapturingOutput({ name: "self-killer", bin, args: [] }),
     (err) =>
       err instanceof LintJsError &&
-      /self-killer was terminated by signal SIGTERM/.test(err.message),
+      err.message.includes("self-killer was terminated by signal SIGTERM"),
   );
 });
 
@@ -84,7 +84,8 @@ test("runCommandCapturingOutput: launch failure throws LintJsError", async () =>
         command: join(tmpdir(), "lint-js-runtool-missing-command"),
         args: [],
       }),
-    (err) => err instanceof LintJsError && /failed to launch missing-command:/.test(err.message),
+    (err) =>
+      err instanceof LintJsError && err.message.includes("failed to launch missing-command:"),
   );
 });
 

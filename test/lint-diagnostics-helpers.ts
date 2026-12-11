@@ -45,7 +45,7 @@ export interface FakeDiag {
   code?: string | null;
   severity?: string;
   filename: string;
-  labels?: Array<{ span: { offset: number; length: number } }>;
+  labels?: { span: { offset: number; length: number } }[];
   help?: string | null;
 }
 

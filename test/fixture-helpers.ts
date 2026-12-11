@@ -1,9 +1,8 @@
 import { cpSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const here = dirname(fileURLToPath(import.meta.url));
+const here = import.meta.dirname;
 const fixtureRoot = join(here, "fixtures");
 
 /** Fixture source with both fmt (double spaces) and lint (no-debugger) violations. */

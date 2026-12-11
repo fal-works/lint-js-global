@@ -62,7 +62,7 @@ test("positional paths pass through; absent yields ['.']", () => {
 test("--format-only --lint-only is rejected with LintJsError", () => {
   assert.throws(
     () => parseCliArgs(["--format-only", "--lint-only"]),
-    (err) => err instanceof LintJsError && /mutually exclusive/.test(err.message),
+    (err) => err instanceof LintJsError && err.message.includes("mutually exclusive"),
   );
 });
 
@@ -71,7 +71,7 @@ test("unknown flag is rejected with LintJsError carrying the parseArgs detail", 
     () => parseCliArgs(["--no-such-flag"]),
     (err) =>
       err instanceof LintJsError &&
-      /Argument parsing error\./.test(err.message) &&
-      err.details.some((d) => /--no-such-flag/.test(d)),
+      err.message.includes("Argument parsing error.") &&
+      err.details.some((d) => d.includes("--no-such-flag")),
   );
 });

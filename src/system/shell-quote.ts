@@ -3,7 +3,7 @@
  * escaping characters that remain active inside `"..."`: `\`, `"`, `$`, and `` ` ``.
  */
 export function quotePathForPosixDoubleQuoted(path: string): string {
-  return `"${path.replace(/[\\"$`]/g, "\\$&")}"`;
+  return `"${path.replaceAll(/[\\"$`]/g, "\\$&")}"`;
 }
 
 /**
@@ -11,5 +11,5 @@ export function quotePathForPosixDoubleQuoted(path: string): string {
  * doubling `%` so that variable substitution does not fire on paths that happen to contain it.
  */
 export function quotePathForBatchDoubleQuoted(path: string): string {
-  return `"${path.replace(/%/g, "%%")}"`;
+  return `"${path.replaceAll("%", "%%")}"`;
 }
