@@ -31,6 +31,8 @@ lint-js [--check] [--format-only | --lint-only] [--unix] [path...]
 The current directory must contain `package.json`, as a guard against running without target paths in a wide location such as `~/`.  
 Target paths themselves may point anywhere; without them the whole project is processed.
 
+Without `--check`, lint-js removes the UTF-8 BOM from the files it lints, because Oxlint applies type-aware fixes at the wrong offsets in files that start with a BOM.
+
 ### Options
 
 - `--check` verifies without rewriting files.

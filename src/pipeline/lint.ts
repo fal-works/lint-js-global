@@ -1,3 +1,6 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { LintJsError } from "../error.ts";
 import { interpretOxlintOutput } from "../lint-diagnostics/input/interpret.ts";
 import { type LintOutputMode, renderFindings } from "../lint-diagnostics/output/compose.ts";
@@ -6,6 +9,45 @@ import { resolvePackageBin } from "../package/info.ts";
 import { OXLINT_CONFIG, WEAK_TYPINGS_DOC } from "../package/paths.ts";
 import { createTsgolintShimDir } from "../package/tsgolint-shim.ts";
 import { runToolCapturingOutput } from "../system/subprocess.ts";
+
+const UTF8_BOM = Buffer.from([0xef, 0xbb, 0xbf]);
+
+/**
+ * Remove the UTF-8 BOM from every file oxlint would lint.
+ *
+ * oxlint's byte offsets include the 3-byte BOM, whereas tsgolint's do not, so `--fix` applies
+ * type-aware fixes 3 bytes too early and corrupts BOM-prefixed files.
+ */
+async function stripBoms(
+  oxlintBin: string,
+  ignorePatterns: readonly string[],
+  targets: readonly string[],
+  cwd: string,
+): Promise<void> {
+  const { result, capturedStdout, capturedStderr } = await runToolCapturingOutput({
+    name: "oxlint",
+    bin: oxlintBin,
+    args: ["-c", OXLINT_CONFIG, "--debug=files", ...toIgnoreFlags(ignorePatterns), ...targets],
+    cwd,
+  });
+  if (result.status !== 0) {
+    throw new LintJsError("oxlint failed to list files to lint.", {
+      details: capturedStderr.trimEnd().split("\n"),
+    });
+  }
+  for (const file of capturedStdout.split("\n")) {
+    if (file === "") continue;
+    const path = resolve(cwd, file);
+    const content = readFileSync(path);
+    if (content.subarray(0, UTF8_BOM.length).equals(UTF8_BOM)) {
+      writeFileSync(path, content.subarray(UTF8_BOM.length));
+    }
+  }
+}
+
+function toIgnoreFlags(ignorePatterns: readonly string[]): string[] {
+  return ignorePatterns.flatMap((pattern) => ["--ignore-pattern", pattern]);
+}
 
 /**
  * Build CLI args for oxlint. Always invokes `--format=json`;
@@ -22,7 +64,6 @@ function buildOxlintArgs(
   targets: readonly string[],
   check: boolean,
 ): string[] {
-  const ignoreFlags = ignorePatterns.flatMap((pattern) => ["--ignore-pattern", pattern]);
   return [
     "-c",
     config,
@@ -30,7 +71,7 @@ function buildOxlintArgs(
     ...(check ? [] : ["--fix"]),
     "--type-aware",
     "--type-check",
-    ...ignoreFlags,
+    ...toIgnoreFlags(ignorePatterns),
     ...targets,
   ];
 }
@@ -75,6 +116,7 @@ export async function runLintPhase(
   const { cwd, logger } = ctx;
 
   const oxlintBin = resolvePackageBin("oxlint", "oxlint");
+  if (!check) await stripBoms(oxlintBin, ignorePatterns, targets, cwd);
 
   // `OXLINT_TSGOLINT_PATH` takes precedence over the `node_modules/.bin` walk from cwd and over
   // `PATH`, so a project-local `oxlint-tsgolint` or `tsrs` cannot replace the bundled backend.
