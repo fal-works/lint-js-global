@@ -149,3 +149,22 @@ void test("nonexistent target: LintJsError routes through the boundary as exit 2
   assert.equal(exitCode, 2);
   assert.match(streamText(events, "err"), /target not found/);
 });
+
+void test("project-local tsgolint does not replace the bundled one", async (t) => {
+  const dir = copyFixture("basic");
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const bin = join(dir, "node_modules", ".bin");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "tsgolint"), "#!/bin/sh\nexit 3\n", { mode: 0o755 });
+  writeFileSync(join(bin, "tsgolint.cmd"), "@exit /b 3\r\n");
+
+  const { events, exitCode } = await runRecording(dir, {
+    mode: "full",
+    check: true,
+    outputMode: "stylish",
+    targets: DEFAULT_TARGETS,
+  });
+
+  assert.equal(exitCode, 1);
+  assert.match(streamText(events, "out"), /no-floating-promises/);
+});

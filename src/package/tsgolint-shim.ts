@@ -16,7 +16,8 @@ interface TsgolintShimHandle {
   /**
    * Path of the shim directory.
    *
-   * Caller prepends this to the child's `PATH` so that `oxlint`'s native side picks up the shim.
+   * Caller passes this to `oxlint` as `OXLINT_TSGOLINT_PATH`, which looks up `tsgolint` (or
+   * `tsgolint.cmd` on Windows) inside it.
    */
   dir: string;
 

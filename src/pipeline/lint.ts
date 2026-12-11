@@ -5,7 +5,7 @@ import type { Logger } from "../log.ts";
 import { resolvePackageBin } from "../package/info.ts";
 import { OXLINT_CONFIG, WEAK_TYPINGS_DOC } from "../package/paths.ts";
 import { createTsgolintShimDir } from "../package/tsgolint-shim.ts";
-import { buildPathInjectedEnv, runToolCapturingOutput } from "../system/subprocess.ts";
+import { runToolCapturingOutput } from "../system/subprocess.ts";
 
 /**
  * Build CLI args for oxlint. Always invokes `--format=json`;
@@ -76,14 +76,14 @@ export async function runLintPhase(
 
   const oxlintBin = resolvePackageBin("oxlint", "oxlint");
 
-  // oxlint's native side resolves `tsgolint` via `PATH`.
-  // The shim binds that resolution to the bundled `oxlint-tsgolint`.
+  // `OXLINT_TSGOLINT_PATH` takes precedence over the `node_modules/.bin` walk from cwd and over
+  // `PATH`, so a project-local `oxlint-tsgolint` cannot replace the bundled backend.
   const shim = createTsgolintShimDir();
   let result;
   let capturedStdout;
   let capturedStderr;
   try {
-    const env = buildPathInjectedEnv(shim.dir);
+    const env = { ...process.env, OXLINT_TSGOLINT_PATH: shim.dir };
     ({ result, capturedStdout, capturedStderr } = await runToolCapturingOutput({
       name: "oxlint",
       bin: oxlintBin,

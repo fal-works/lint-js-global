@@ -250,30 +250,3 @@ function ensureNormalExit(name: string, result: RawSpawnResult): void {
     throw new LintJsError(`${name} was terminated by signal ${result.signal}.`);
   }
 }
-
-/**
- * Returns a copy of `process.env` with `binDir` prepended to `PATH`.
- *
- * On Windows, deduplicates case-variant `PATH` keys so the prepended entry is not shadowed
- * by an earlier-spelled variant.
- *
- * @param binDir - Directory to prepend to PATH.
- */
-export function buildPathInjectedEnv(binDir: string): NodeJS.ProcessEnv {
-  const isWindows = process.platform === "win32";
-  const pathKey = isWindows ? "Path" : "PATH";
-  const pathSep = isWindows ? ";" : ":";
-  const env: NodeJS.ProcessEnv = { ...process.env };
-
-  // On Windows, env keys are case-insensitive but spreading preserves the parent's spelling.
-  // Remove other variants so Node doesn't pick an earlier entry ("PATH" < "Path" lexicographically)
-  // and drop the prepended bin dir.
-  if (isWindows) {
-    for (const key of Object.keys(env)) {
-      if (key !== pathKey && key.toUpperCase() === "PATH") delete env[key];
-    }
-  }
-  // `process.env` lookup is case-insensitive on Windows, regardless of the stored spelling.
-  env[pathKey] = `${binDir}${pathSep}${process.env[pathKey] ?? ""}`;
-  return env;
-}
