@@ -15,7 +15,7 @@ export interface Logger {
    *
    * Empty writes are no-ops.
    */
-  writeOut(msg: string): void;
+  writeOut: (msg: string) => void;
 
   /**
    * Write the message verbatim to stderr.
@@ -25,14 +25,14 @@ export interface Logger {
    *
    * Empty writes are no-ops.
    */
-  writeErr(msg: string): void;
+  writeErr: (msg: string) => void;
 
   /**
    * Tagged stderr block: a `lint-js: <headline>` line followed by 2-space-indented detail lines.
    *
    * Used for the end-of-run outcome and {@link LintJsError} notifications.
    */
-  writeErrTagged(headline: string, ...details: readonly string[]): void;
+  writeErrTagged: (headline: string, ...details: readonly string[]) => void;
 
   /**
    * Queue a blank-line separator on stderr before the next non-empty write.
@@ -40,7 +40,7 @@ export interface Logger {
    * Never creates a leading blank at the top of output.
    * Multiple consecutive calls collapse to one separator.
    */
-  markBlankSeparator(): void;
+  markBlankSeparator: () => void;
 }
 
 /**
@@ -53,7 +53,7 @@ export interface Logger {
  * `msg` is always non-empty and may contain embedded `"\n"` characters.
  */
 interface LoggerSink {
-  write(stream: "out" | "err", msg: string): void;
+  write: (stream: "out" | "err", msg: string) => void;
 }
 
 /**

@@ -5,7 +5,7 @@ import { isAbsolute, resolve } from "node:path";
  * Source-buffer cache keyed by filename, with a precomputed line-start index for fast L:C lookup.
  */
 export interface SourceCache {
-  get(filename: string): SourceEntry | null;
+  get: (filename: string) => SourceEntry | null;
 }
 
 interface SourceEntry {

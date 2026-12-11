@@ -3,7 +3,7 @@ import test, { type TestContext } from "node:test";
 
 import { createConsoleLogger } from "./log.ts";
 
-function captureConsole(t: TestContext): { stdout(): string; stderr(): string } {
+function captureConsole(t: TestContext): { stdout: () => string; stderr: () => string } {
   let stdout = "";
   let stderr = "";
   t.mock.method(process.stdout, "write", ((chunk: string | Uint8Array) => {
