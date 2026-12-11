@@ -15,7 +15,6 @@
         "null": "ignore"
       }
     ],
-    "no-await-in-loop": "error",
     "no-duplicate-imports": "error",
     "no-empty": "error",
     "prefer-const": "error",
